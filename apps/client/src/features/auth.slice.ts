@@ -33,9 +33,6 @@ const slice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    setUser: (state, action) => {
-      state.user = action.payload;
-    },
     clearError: (state) => {
       state.error = "";
     }
@@ -72,5 +69,5 @@ const slice = createSlice({
   }
 });
 
-export const { clearError, setUser } = slice.actions;
+export const { clearError } = slice.actions;
 export default slice.reducer;

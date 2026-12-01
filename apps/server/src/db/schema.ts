@@ -1,4 +1,13 @@
-import { pgTable, uuid, text, timestamp } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  uuid,
+  date,
+  numeric,
+  timestamp,
+  text,
+  index,
+  unique
+} from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -8,3 +17,22 @@ export const users = pgTable("users", {
     .notNull()
     .defaultNow()
 });
+
+export const entries = pgTable(
+  "entries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    date: date("date").notNull(),
+    weightKg: numeric("weight_kg", { precision: 5, scale: 2 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+  },
+  (t) => [
+    unique("entries_user_date_unique").on(t.userId, t.date),
+    index("entries_user_date_idx").on(t.userId, t.date.desc())
+  ]
+);

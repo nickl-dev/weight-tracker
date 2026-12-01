@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { Activity } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { setUser, clearError } from "@/features/auth.slice";
+import { login, register, clearError } from "@/features/auth.slice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -42,7 +42,7 @@ function Background() {
 }
 
 export default function Auth() {
-  const { loading, error, user } = useAppSelector((state) => state.auth);
+  const { loading, error, user, ready } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
@@ -54,16 +54,18 @@ export default function Auth() {
 
   if (user) return <Navigate to="/dashboard" replace />;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  function handleSubmit(e: React.SubmitEvent) {
     e.preventDefault();
-    // TODO: replace with Supabase auth
-    dispatch(setUser({ id: "1", email }));
-  };
+    dispatch((isRegister ? register : login)({ email, password }));
+  }
 
   function toggle() {
     setMode(isRegister ? "login" : "register");
     dispatch(clearError());
   }
+
+  if (!ready) return null;
+  if (user) return <Navigate to="/dashboard" replace />;
 
   return (
     <div className="isolate flex min-h-[calc(100vh-10rem)] items-center justify-center">

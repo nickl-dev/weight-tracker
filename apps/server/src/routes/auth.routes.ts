@@ -2,7 +2,7 @@ import { db } from "../db";
 import { eq } from "drizzle-orm";
 import { isValidEmail, isValidPassword } from "../utils/validation";
 import { Router } from "express";
-import { toPublicUser } from "../utils/user";
+import { toPublicUser } from "../utils/public";
 import { users } from "../db/schema";
 import bcrypt from "bcrypt";
 
@@ -52,7 +52,7 @@ router.post("/register", async (req, res) => {
   if (existing) return res.status(409).json({ error: "Email already in use" });
 
   try {
-    const passwordHash = bcrypt.hash(password, 10);
+    const passwordHash = await bcrypt.hash(password, 10);
     const [user] = await db
       .insert(users)
       .values({ email, passwordHash })

@@ -5,9 +5,10 @@ import { logout } from "@/features/auth.slice";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ModeToggle } from "./mode.toggle";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Navbar() {
-  const user = useAppSelector((state) => state.auth.user);
+  const { user, ready } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
@@ -30,6 +31,12 @@ export default function Navbar() {
         </Link>
 
         <div className="flex">
+          {!ready && (
+            <div className="flex items-center gap-3">
+              <Skeleton className="hidden h-4 w-32 sm:block" />
+              <Skeleton className="h-9 w-9 rounded-full" />
+            </div>
+          )}
           {user && (
             <div className="flex items-center gap-3">
               <Link to="/profile" className="flex items-center gap-3">

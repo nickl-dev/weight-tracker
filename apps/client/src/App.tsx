@@ -4,8 +4,17 @@ import Dashboard from "./pages/dashboard";
 import Profile from "./pages/profile";
 import ProtectedRoute from "./components/protected-route";
 import Navbar from "./components/navbar";
+import { useEffect } from "react";
+import { useAppDispatch } from "./store/hooks";
+import { fetchMe } from "./features/auth.slice";
 
 function App() {
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    dispatch(fetchMe());
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />

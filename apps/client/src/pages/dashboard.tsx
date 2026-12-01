@@ -22,7 +22,6 @@ import {
 } from "@/components/ui/chart";
 import { setUnit } from "@/features/settings.slice";
 import { toDisplay, toKg, type Unit } from "@/lib/units";
-// import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const chartConfig = {
   weight: { label: "Weight", color: "var(--chart-1)" }
@@ -31,7 +30,7 @@ const chartConfig = {
 export default function Dashboard() {
   const entries = useAppSelector((s) => s.weight.entries);
   const dispatch = useAppDispatch();
-  const unit = useAppSelector((s) => s.settings.unit);
+  const { unit } = useAppSelector((s) => s.settings);
   const show = (kg: number) => toDisplay(kg, unit);
   const today = format(new Date(), "yyyy-MM-dd");
   const [date, setDate] = useState(today);
@@ -65,24 +64,18 @@ export default function Dashboard() {
             Track your progress, one day at a time.
           </p>
         </div>
-        <label className="toggle">
-          <input
-            type="checkbox"
-            role="switch"
-            value={unit}
-            onChange={(v: string) => v && dispatch(setUnit(v as Unit))}
-          />
-          <span className="slider"></span>
-        </label>
-        {/* <ToggleGroup
-          type="single"
-          variant="outline"
-          value={unit}
-          onValueChange={(v: string) => v && dispatch(setUnit(v as Unit))}
-        >
-          <ToggleGroupItem value="kg">kg</ToggleGroupItem>
-          <ToggleGroupItem value="lbs">lbs</ToggleGroupItem>
-        </ToggleGroup> */}
+        <div className="flex rounded-md border border-border p-0.5">
+          {(["kg", "lbs"] as Unit[]).map((u) => (
+            <Button
+              key={u}
+              size="sm"
+              variant={unit === u ? "default" : "ghost"}
+              onClick={() => dispatch(setUnit(u))}
+            >
+              {u}
+            </Button>
+          ))}
+        </div>
       </div>
 
       {/* Stats */}
