@@ -3,7 +3,7 @@ export interface User {
   avatarUrl?: string;
 }
 
-const API_URL = import.meta.env.VITE_API_URL;
+export const API_URL = import.meta.env.VITE_API_URL;
 
 async function request<T>(
   method: string,

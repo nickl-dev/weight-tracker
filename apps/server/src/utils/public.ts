@@ -15,14 +15,14 @@ interface EntryRecord {
   id: string;
   userId: string;
   date: Date | string;
-  weightKg: number;
+  weightKg: number | string;
   createdAt: Date | string;
 }
 
 interface PublicEntry {
   id: string;
   date: Date | string;
-  weight: number;
+  weight: number | string;
 }
 
 export function toPublicUser(user: UserRecord): PublicUser {

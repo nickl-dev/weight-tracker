@@ -90,7 +90,7 @@ router.get("/me", async (req, res) => {
 
   if (!user) return res.status(401).json({ error: "Not authorized" });
   res.status(200).json({ user: toPublicUser(user) });
-  console.log({ route: "/me" });
+  console.log({ route: "/auth/me", userId: req.session.userId });
 });
 
 router.post("/logout", (req, res) => {

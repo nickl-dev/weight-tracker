@@ -1,4 +1,10 @@
-import { createSlice, nanoid, type PayloadAction } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSlice,
+  nanoid,
+  type PayloadAction
+} from "@reduxjs/toolkit";
+import { API_URL } from "@/lib/api";
 
 export interface Entry {
   id: string;
@@ -6,19 +12,42 @@ export interface Entry {
   weight: number;
 }
 
-const seed: Entry[] = [
-  { id: "1", date: "2026-11-01", weight: 82.4 },
-  { id: "2", date: "2026-11-08", weight: 81.9 },
-  { id: "3", date: "2026-11-15", weight: 81.2 },
-  { id: "4", date: "2026-11-22", weight: 80.8 },
-  { id: "5", date: "2026-11-29", weight: 80.1 }
-];
+interface State {
+  entries: Entry[];
+  loading: boolean;
+  error: string | null;
+}
+
+const initialState: State = {
+  entries: [] as Entry[],
+  loading: false,
+  error: ""
+};
+
+async function request<T>(method: string, body?: unknown): Promise<T> {
+  const res = await fetch(`${API_URL}/api/entries`, {
+    method,
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+
+  const data = await res.json().catch(() => {});
+  if (!res.ok) throw new Error(data.error ?? "Something went wrong");
+  return data;
+}
+
+export const api = {
+  fetchEntries: () => request<Entry>("GET")
+};
+
+export const fetchEntries = createAsyncThunk("weight/fetchEntries", () =>
+  api.fetchEntries()
+);
 
 const weightSlice = createSlice({
   name: "weight",
-  initialState: {
-    entries: seed
-  },
+  initialState,
   reducers: {
     addEntry: {
       reducer: (state, action: PayloadAction<Entry>) => {
@@ -38,6 +67,21 @@ const weightSlice = createSlice({
         (entry) => entry.id !== action.payload
       );
     }
+  },
+  extraReducers: (builder) => {
+    builder.addCase(fetchEntries.fulfilled, (state, action) => {
+      state.loading = false;
+      state.entries = action.payload;
+      console.log({ entries: state.entries });
+    });
+    builder.addCase(fetchEntries.rejected, (state, action) => {
+      state.loading = false;
+      state.error = action.error.message ?? "Something went wrong";
+    });
+    builder.addCase(fetchEntries.pending, (state) => {
+      state.loading = true;
+      state.error = "";
+    });
   }
 });
 

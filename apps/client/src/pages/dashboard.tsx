@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { format, parseISO } from "date-fns";
 import { Trash2, TrendingDown, TrendingUp, Target, Plus } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { addEntry, removeEntry } from "@/features/weight.slice";
+import { addEntry, removeEntry, fetchEntries } from "@/features/weight.slice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,13 +22,14 @@ import {
 } from "@/components/ui/chart";
 import { setUnit } from "@/features/settings.slice";
 import { toDisplay, toKg, type Unit } from "@/lib/units";
+import PageSkeleton from "@/components/page-skeleton";
 
 const chartConfig = {
   weight: { label: "Weight", color: "var(--chart-1)" }
 } satisfies ChartConfig;
 
 export default function Dashboard() {
-  const entries = useAppSelector((s) => s.weight.entries);
+  const { entries, loading, error } = useAppSelector((s) => s.weight);
   const dispatch = useAppDispatch();
   const { unit } = useAppSelector((s) => s.settings);
   const show = (kg: number) => toDisplay(kg, unit);
@@ -36,24 +37,34 @@ export default function Dashboard() {
   const [date, setDate] = useState(today);
   const [weight, setWeight] = useState("");
 
+  useEffect(() => {
+    dispatch(fetchEntries());
+  }, [dispatch]);
+
   const first = entries[0]?.weight;
-  const latest = entries[entries.length - 1]?.weight;
+  const latest = Number(entries[entries.length - 1]?.weight);
   const change =
     first !== undefined && latest !== undefined ? latest - first : 0;
   const ChangeIcon = change <= 0 ? TrendingDown : TrendingUp;
 
   const chartData = entries.map((e) => ({
     date: format(parseISO(e.date), "MMM d"),
-    weight: Number(show(e.weight).toFixed(1))
+    weight: show(Number(e.weight)).toFixed(1)
   }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.SubmitEvent) => {
     e.preventDefault();
     const w = parseFloat(weight);
     if (!w || w <= 0) return;
     dispatch(addEntry(date, toKg(w, unit)));
     setWeight("");
   };
+
+  if (loading) return <PageSkeleton />;
+  if (!loading && error)
+    return (
+      <p className="text-sm text-destructive">Couldn't load your entries.</p>
+    );
 
   return (
     <div className="space-y-6">
@@ -103,7 +114,7 @@ export default function Dashboard() {
           <CardContent>
             <p className="text-3xl font-semibold">
               {change > 0 ? "+" : ""}
-              {show(change).toFixed(1)}
+              {show(Number(change)).toFixed(1)}
               <span className="ml-1 text-base font-normal text-muted-foreground">
                 {unit}
               </span>
@@ -128,7 +139,11 @@ export default function Dashboard() {
         </CardHeader>
         <CardContent>
           <ChartContainer config={chartConfig} className="h-64 w-full">
-            <AreaChart data={chartData} margin={{ left: 0, right: 8 }}>
+            <AreaChart
+              data={chartData}
+              margin={{ left: 0, right: 8 }}
+              key={unit}
+            >
               <defs>
                 <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
                   <stop
@@ -151,7 +166,10 @@ export default function Dashboard() {
                 tickMargin={8}
               />
               <YAxis
-                domain={["dataMin - 1", "dataMax + 1"]}
+                domain={[
+                  (min: number) => Math.floor(min - 1),
+                  (max: number) => Math.ceil(max + 1)
+                ]}
                 tickLine={false}
                 axisLine={false}
                 width={36}
@@ -219,7 +237,7 @@ export default function Dashboard() {
                 >
                   <div>
                     <p className="font-medium">
-                      {show(e.weight).toFixed(1)} {unit}
+                      {show(Number(e.weight)).toFixed(1)} {unit}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {format(parseISO(e.date), "MMM d, yyyy")}
