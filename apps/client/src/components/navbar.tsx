@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Scale, LogOut } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { logout } from "@/features/auth.slice";
@@ -10,11 +10,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function Navbar() {
   const { user, ready } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
-  const navigate = useNavigate();
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     dispatch(logout());
-    navigate("/auth");
   };
 
   return (

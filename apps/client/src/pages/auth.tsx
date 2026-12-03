@@ -64,72 +64,79 @@ export default function Auth() {
     dispatch(clearError());
   }
 
+  if (ready && !user)
+    return (
+      <div className="isolate flex min-h-[calc(100vh-10rem)] items-center justify-center">
+        <Background />
+        <Card className="w-full max-w-sm bg-card/80 backdrop-blur">
+          <CardHeader className="text-center">
+            <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <Activity size={20} />
+            </div>
+            <CardTitle className="text-2xl">
+              {isRegister ? "Create your account" : "Welcome back"}
+            </CardTitle>
+            <CardDescription>
+              {isRegister
+                ? "Start tracking your progress today."
+                : "Log in to keep your streak going."}
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
+              {isRegister && <PasswordRequirements password={password} />}
+              {error && (
+                <p className="text-sm text-destructive text-center">{error}</p>
+              )}
+
+              <Button
+                type="submit"
+                disabled={!canSubmit || loading}
+                className="w-full"
+              >
+                {loading ? <Spinner /> : isRegister ? "Sign up" : "Log in"}
+              </Button>
+            </form>
+
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              {isRegister
+                ? "Already have an account?"
+                : "Don't have an account?"}{" "}
+              <button
+                type="button"
+                onClick={toggle}
+                className="font-medium text-primary hover:underline"
+              >
+                {isRegister ? "Log in" : "Register"}
+              </button>
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    );
+
   if (!ready) return null;
   if (user) return <Navigate to="/dashboard" replace />;
-
-  return (
-    <div className="isolate flex min-h-[calc(100vh-10rem)] items-center justify-center">
-      <Background />
-      <Card className="w-full max-w-sm bg-card/80 backdrop-blur">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Activity size={20} />
-          </div>
-          <CardTitle className="text-2xl">
-            {isRegister ? "Create your account" : "Welcome back"}
-          </CardTitle>
-          <CardDescription>
-            {isRegister
-              ? "Start tracking your progress today."
-              : "Log in to keep your streak going."}
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
-
-            {isRegister && <PasswordRequirements password={password} />}
-            {error && (
-              <p className="text-sm text-destructive text-center">{error}</p>
-            )}
-
-            <Button type="submit" disabled={!canSubmit} className="w-full">
-              {loading ? <Spinner /> : isRegister ? "Sign up" : "Log in"}
-            </Button>
-          </form>
-
-          <p className="mt-6 text-center text-sm text-muted-foreground">
-            {isRegister ? "Already have an account?" : "Don't have an account?"}{" "}
-            <button
-              type="button"
-              onClick={toggle}
-              className="font-medium text-primary hover:underline"
-            >
-              {isRegister ? "Log in" : "Register"}
-            </button>
-          </p>
-        </CardContent>
-      </Card>
-    </div>
-  );
 }

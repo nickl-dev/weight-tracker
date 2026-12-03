@@ -17,29 +17,64 @@ router.get("/", async (req, res) => {
     .where(eq(entries.userId, userId))
     .orderBy(asc(entries.date));
 
-  console.log({ rows });
-
   res.status(200).json(rows.map((r) => toPublicEntry(r)));
 });
 
 router.post("/", async (req, res) => {
   const { userId } = req.session;
-  const { weight, date } = req.body;
-  console.log({ route: "/api/entries", method: "POST", userId });
   if (!userId) return res.status(401).json({ error: "Not authorized" });
+  const { date, weightKg } = req.body;
+  console.log({
+    route: "/api/entries",
+    method: "POST",
+    userId,
+    date,
+    weightKg
+  });
 
   try {
     const [entry] = await db
       .insert(entries)
-      .values({ userId, weightKg: weight, date })
+      .values({ userId, weightKg, date })
       .returning({
-        weight: entries.weightKg,
-        date: entries.date
+        id: entries.id,
+        userId: entries.userId,
+        date: entries.date,
+        weightKg: entries.weightKg,
+        createdAt: entries.createdAt
       });
 
-    res.status(200).json(entry);
+    res.status(200).json(toPublicEntry(entry));
   } catch (error) {
-    res.status(500).json({ error: "Server error occured" });
+    if ((error as { cause?: { code?: string } })?.cause?.code === "23505") {
+      return res
+        .status(409)
+        .json({ error: "An entry for this date already exists" });
+    }
+    return res.status(500).json({ error: "Server error occured" });
+  }
+});
+
+router.delete("/", async (req, res) => {
+  const { userId } = req.session;
+  if (!userId) return res.status(401).json({ error: "Not authorized" });
+  const { id } = req.body;
+  console.log({
+    route: "/api/entries",
+    method: "DELETE",
+    userId,
+    id
+  });
+
+  try {
+    const [deletedEntry] = await db
+      .delete(entries)
+      .where(eq(entries.id, id))
+      .returning({ id: entries.id });
+
+    res.status(200).json(deletedEntry.id);
+  } catch (error) {
+    return res.status(500).json({ error: "Server error occured" });
   }
 });
 

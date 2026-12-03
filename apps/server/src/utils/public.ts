@@ -22,7 +22,7 @@ interface EntryRecord {
 interface PublicEntry {
   id: string;
   date: Date | string;
-  weight: number | string;
+  weight_kg: number | string;
 }
 
 export function toPublicUser(user: UserRecord): PublicUser {
@@ -37,6 +37,6 @@ export function toPublicEntry(entry: EntryRecord): PublicEntry {
   return {
     id: entry.id,
     date: entry.date,
-    weight: entry.weightKg
+    weight_kg: entry.weightKg
   };
 }

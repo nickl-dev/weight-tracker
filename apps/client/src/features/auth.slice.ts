@@ -60,10 +60,19 @@ const slice = createSlice({
         state.error = action.error.message ?? "Something went wrong";
       });
     }
+    builders.addCase(logout.pending, (state) => {
+      state.ready = false;
+      state.user = null;
+      console.log({ action: "logout", status: "pending", user: state.user });
+    });
     builders.addCase(logout.fulfilled, (state) => {
+      state.ready = true;
+      console.log({ action: "logout", status: "fulfilled", user: state.user });
       state.user = null;
     });
     builders.addCase(logout.rejected, (state) => {
+      console.log({ action: "logout", status: "rejected", user: state.user });
+      state.ready = true;
       state.user = null;
     });
   }
