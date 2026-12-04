@@ -8,7 +8,6 @@ const router = Router();
 
 router.get("/", async (req, res) => {
   const { userId } = req.session;
-  console.log({ route: "/api/entries", method: "GET", userId });
   if (!userId) return res.status(401).json({ error: "Not authorized" });
 
   const rows = await db
@@ -24,13 +23,6 @@ router.post("/", async (req, res) => {
   const { userId } = req.session;
   if (!userId) return res.status(401).json({ error: "Not authorized" });
   const { date, weightKg } = req.body;
-  console.log({
-    route: "/api/entries",
-    method: "POST",
-    userId,
-    date,
-    weightKg
-  });
 
   try {
     const [entry] = await db
@@ -59,12 +51,6 @@ router.delete("/", async (req, res) => {
   const { userId } = req.session;
   if (!userId) return res.status(401).json({ error: "Not authorized" });
   const { id } = req.body;
-  console.log({
-    route: "/api/entries",
-    method: "DELETE",
-    userId,
-    id
-  });
 
   try {
     const [deletedEntry] = await db

@@ -41,7 +41,6 @@ const slice = createSlice({
       state.error = "";
     },
     updateUser: (state, action: PayloadAction<Partial<User>>) => {
-      console.log({ payload: action.payload });
       if (state.user) Object.assign(state.user, action.payload);
     }
   },
@@ -71,15 +70,12 @@ const slice = createSlice({
     builders.addCase(logout.pending, (state) => {
       state.ready = false;
       state.user = null;
-      console.log({ action: "logout", status: "pending", user: state.user });
     });
     builders.addCase(logout.fulfilled, (state) => {
       state.ready = true;
-      console.log({ action: "logout", status: "fulfilled", user: state.user });
       state.user = null;
     });
     builders.addCase(logout.rejected, (state) => {
-      console.log({ action: "logout", status: "rejected", user: state.user });
       state.ready = true;
       state.user = null;
     });

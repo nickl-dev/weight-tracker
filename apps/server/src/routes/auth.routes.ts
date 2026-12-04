@@ -33,8 +33,6 @@ router.post("/login", async (req, res) => {
     if (err) return res.status(500).json({ error: "Session error" });
     res.status(200).json({ user: toPublicUser(user) });
   });
-
-  console.log({ route: "/login" });
 });
 
 router.post("/register", async (req, res) => {
@@ -71,7 +69,6 @@ router.post("/register", async (req, res) => {
     req.session.save((err) => {
       if (err) return res.status(500).json({ error: "Session error" });
       res.status(200).json({ user: toPublicUser(user) });
-      console.log({ route: "/register" });
     });
   } catch (error) {
     res.status(500).json({ error: "Server error occured during registration" });
@@ -96,7 +93,6 @@ router.get("/me", async (req, res) => {
 
   if (!user) return res.status(401).json({ error: "Not authorized" });
   res.status(200).json({ user: toPublicUser(user) });
-  console.log({ route: "/auth/me", userId: req.session.userId });
 });
 
 router.post("/logout", (req, res) => {
@@ -105,7 +101,6 @@ router.post("/logout", (req, res) => {
       return res.status(500).json({ error: "Error occured during logout" });
     res.clearCookie("auth.sid");
     res.status(200).json({ message: "Logged out" });
-    console.log({ route: "/logout" });
   });
 });
 

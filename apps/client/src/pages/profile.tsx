@@ -5,6 +5,7 @@ import { updateUser } from "@/features/auth.slice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import DeleteAccount from "@/components/delete-account";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useUser } from "@/store/hooks";
 import {
@@ -137,6 +138,8 @@ export default function Profile() {
           </form>
         </CardContent>
       </Card>
+
+      <DeleteAccount />
     </div>
   );
 }

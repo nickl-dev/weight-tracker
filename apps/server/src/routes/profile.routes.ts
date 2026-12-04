@@ -55,4 +55,31 @@ router.post("/avatar", upload.single("avatar"), async (req, res) => {
   }
 });
 
+router.delete("/", async (req, res) => {
+  try {
+    const { userId } = req.session;
+    if (!userId) return res.status(401).json({ error: "Not authorized" });
+
+    const { data: files } = await supabase.storage.from("avatars").list(userId);
+    if (files?.length) {
+      await supabase.storage
+        .from("avatars")
+        .remove(files.map((f) => `${userId}/${f.name}`));
+    }
+
+    await db.delete(users).where(eq(users.id, userId));
+
+    req.session.destroy((error) => {
+      if (error)
+        return res
+          .status(500)
+          .json({ error: "Error occured during account deletion" });
+      res.clearCookie("auth.sid");
+      res.status(200).json({ message: "Deleted account" });
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Error occured during account deletion" });
+  }
+});
+
 export default router;
