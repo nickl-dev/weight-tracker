@@ -39,10 +39,14 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <Link to="/profile" className="flex items-center gap-3">
                 <span className="hidden text-sm text-muted-foreground sm:block">
-                  {user.email}
+                  Hi, {user.name || user.email}!
                 </span>
                 <Avatar className="h-9 w-9 ring-2">
-                  <AvatarImage src={user.avatarUrl} alt={user.email} />
+                  <AvatarImage
+                    key={user.avatar_url}
+                    src={user.avatar_url}
+                    alt={user.email}
+                  />
                   <AvatarFallback className="bg-primary text-primary-foreground">
                     {user.email[0].toUpperCase()}
                   </AvatarFallback>

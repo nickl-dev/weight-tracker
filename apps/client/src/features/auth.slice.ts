@@ -1,4 +1,8 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {
+  createAsyncThunk,
+  createSlice,
+  type PayloadAction
+} from "@reduxjs/toolkit";
 import { api, type User } from "../lib/api";
 
 interface Credentials {
@@ -35,6 +39,10 @@ const slice = createSlice({
   reducers: {
     clearError: (state) => {
       state.error = "";
+    },
+    updateUser: (state, action: PayloadAction<Partial<User>>) => {
+      console.log({ payload: action.payload });
+      if (state.user) Object.assign(state.user, action.payload);
     }
   },
   extraReducers: (builders) => {
@@ -78,5 +86,5 @@ const slice = createSlice({
   }
 });
 
-export const { clearError } = slice.actions;
+export const { clearError, updateUser } = slice.actions;
 export default slice.reducer;

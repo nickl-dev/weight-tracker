@@ -17,6 +17,8 @@ router.post("/login", async (req, res) => {
     .select({
       id: users.id,
       email: users.email,
+      name: users.name,
+      avatarUrl: users.avatarUrl,
       passwordHash: users.passwordHash,
       createdAt: users.createdAt
     })
@@ -59,6 +61,8 @@ router.post("/register", async (req, res) => {
       .returning({
         id: users.id,
         email: users.email,
+        name: users.name,
+        avatarUrl: users.avatarUrl,
         passwordHash: users.passwordHash,
         createdAt: users.createdAt
       });
@@ -82,6 +86,8 @@ router.get("/me", async (req, res) => {
     .select({
       id: users.id,
       email: users.email,
+      name: users.name,
+      avatarUrl: users.avatarUrl,
       passwordHash: users.passwordHash,
       createdAt: users.createdAt
     })

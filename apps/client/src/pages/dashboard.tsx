@@ -27,7 +27,7 @@ import {
 } from "@/components/ui/chart";
 import { setUnit } from "@/features/settings.slice";
 import { toDisplay, toKg, type Unit } from "@/lib/units";
-import PageSkeleton from "@/components/page-skeleton";
+import PageSkeleton from "@/components/dashboard-skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import EmptyState from "@/components/empty-state";
 
