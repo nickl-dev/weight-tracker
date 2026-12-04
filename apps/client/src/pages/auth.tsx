@@ -127,7 +127,7 @@ export default function Auth() {
               <button
                 type="button"
                 onClick={toggle}
-                className="font-medium text-primary hover:underline"
+                className="font-medium text-primary hover:underline cursor-pointer"
               >
                 {isRegister ? "Log in" : "Register"}
               </button>
