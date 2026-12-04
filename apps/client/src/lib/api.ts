@@ -1,7 +1,9 @@
 export interface User {
+  id: string;
   email: string;
-  name?: string | null;
-  avatar_url?: string | null;
+  name: string | null;
+  avatar_url: string | null;
+  created_at: string;
 }
 
 export const API_URL = import.meta.env.VITE_API_URL;

@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
 import { Camera } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppDispatch } from "@/store/hooks";
 import { updateUser } from "@/features/auth.slice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useUser } from "@/store/hooks";
 import {
   Card,
   CardContent,
@@ -15,8 +16,9 @@ import {
 } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { API_URL } from "@/lib/api";
+
 export default function Profile() {
-  const { user } = useAppSelector((s) => s.auth)!;
+  const user = useUser();
   const dispatch = useAppDispatch();
   const fileRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(user?.name ?? "");

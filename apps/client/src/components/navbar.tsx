@@ -44,7 +44,7 @@ export default function Navbar() {
                 <Avatar className="h-9 w-9 ring-2">
                   <AvatarImage
                     key={user.avatar_url}
-                    src={user.avatar_url}
+                    src={user.avatar_url ?? undefined}
                     alt={user.email}
                   />
                   <AvatarFallback className="bg-primary text-primary-foreground">

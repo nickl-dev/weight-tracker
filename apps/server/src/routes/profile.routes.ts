@@ -34,7 +34,7 @@ router.post("/avatar", upload.single("avatar"), async (req, res) => {
   try {
     const { file } = req;
     if (!file || !file.mimetype.startsWith("image/"))
-      res.status(400).json({ error: "Upload an image" });
+      return res.status(400).json({ error: "Upload an image" });
 
     const { userId } = req.session;
     if (!userId) return res.status(401).json({ error: "Not authorized" });
