@@ -55,13 +55,19 @@ The client proxies `/api` to the server in development.
 
 ## API
 
-| Method | Route                | Description         |
-| ------ | -------------------- | ------------------- |
-| POST   | `/api/auth/register` | Create account      |
-| POST   | `/api/auth/login`    | Log in              |
-| POST   | `/api/auth/logout`   | Log out             |
-| GET    | `/api/auth/me`       | Current user        |
-| GET    | `/api/health`        | Server health check |
+| Method | Route                 | Description         |
+| ------ | --------------------- | ------------------- |
+| POST   | `/api/auth/register`  | Create account      |
+| POST   | `/api/auth/login`     | Log in              |
+| POST   | `/api/auth/logout`    | Log out             |
+| GET    | `/api/auth/me`        | Current user        |
+| GET    | `/api/health`         | Server health check |
+| PATCH  | `/api/profile`        | Update name         |
+| DELETE | `/api/profile`        | Delete account      |
+| POST   | `/api/profile/avatar` | Add avatar          |
+| GET    | `/api/entries`        | Entries             |
+| POST   | `/api/entries`        | Add entry           |
+| DELETE | `/api/entries`        | Delete entry        |
 
 ## Scripts
 
