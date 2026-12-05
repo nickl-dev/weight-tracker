@@ -28,7 +28,7 @@ const initialState: State = {
 };
 
 async function request<T>(method: string, body?: unknown): Promise<T> {
-  const res = await fetch(`${API_URL}/api/entries`, {
+  const res = await fetch("/api/entries", {
     method,
     credentials: "include",
     headers: { "Content-Type": "application/json" },

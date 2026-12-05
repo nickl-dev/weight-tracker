@@ -13,7 +13,7 @@ async function request<T>(
   path: string,
   body?: unknown
 ): Promise<T> {
-  const res = await fetch(`${API_URL}/api/auth/${path}`, {
+  const res = await fetch(`/api/auth/${path}`, {
     method,
     credentials: "include",
     headers: { "Content-Type": "application/json" },

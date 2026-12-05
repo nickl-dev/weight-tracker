@@ -33,7 +33,7 @@ export default function DeleteAccount() {
     setError("");
 
     try {
-      const res = await fetch(`${API_URL}/api/profile`, {
+      const res = await fetch("/api/profile", {
         method: "DELETE",
         credentials: "include"
       });

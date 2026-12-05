@@ -37,7 +37,7 @@ export default function Profile() {
     const body = new FormData();
     body.append("avatar", file);
 
-    const res = await fetch(`${API_URL}/api/profile/avatar`, {
+    const res = await fetch("/api/profile/avatar", {
       method: "POST",
       credentials: "include",
       body
@@ -54,7 +54,7 @@ export default function Profile() {
     e.preventDefault();
     setError("");
     setSaving(true);
-    const res = await fetch(`${API_URL}/api/profile`, {
+    const res = await fetch("/api/profile", {
       method: "PATCH",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
