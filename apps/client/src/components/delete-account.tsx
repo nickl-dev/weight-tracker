@@ -57,8 +57,8 @@ export default function DeleteAccount() {
       </CardHeader>
       <CardContent className="space-y-2">
         <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="destructive">Delete account</Button>
+          <AlertDialogTrigger render={<Button variant="destructive" />}>
+            Delete account
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
