@@ -21,7 +21,6 @@ import {
   AlertDialogTrigger
 } from "@/components/ui/alert-dialog";
 import { Spinner } from "./ui/spinner";
-import { API_URL } from "@/lib/api";
 
 export default function DeleteAccount() {
   const dispatch = useAppDispatch();

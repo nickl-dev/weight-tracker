@@ -3,7 +3,6 @@ import {
   createSlice,
   type PayloadAction
 } from "@reduxjs/toolkit";
-import { API_URL } from "@/lib/api";
 
 export interface Entry {
   id: string;
