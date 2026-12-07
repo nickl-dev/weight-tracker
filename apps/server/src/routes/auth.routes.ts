@@ -5,6 +5,7 @@ import { Router } from "express";
 import { toPublicUser } from "../utils/public";
 import { users } from "../db/schema";
 import bcrypt from "bcrypt";
+import { getUserId, setUserId } from "../lib/session";
 
 const router = Router();
 
@@ -28,7 +29,7 @@ router.post("/login", async (req, res) => {
   const ok = user && (await bcrypt.compare(password, user.passwordHash));
   if (!ok) return res.status(401).json({ error: "Invalid credentials" });
 
-  req.session.userId = user.id;
+  setUserId(req, user.id);
   req.session.save((err) => {
     if (err) return res.status(500).json({ error: "Session error" });
     res.status(200).json({ user: toPublicUser(user) });
@@ -65,7 +66,7 @@ router.post("/register", async (req, res) => {
         createdAt: users.createdAt
       });
 
-    req.session.userId = user.id;
+    setUserId(req, user.id);
     req.session.save((err) => {
       if (err) return res.status(500).json({ error: "Session error" });
       res.status(200).json({ user: toPublicUser(user) });
@@ -76,8 +77,8 @@ router.post("/register", async (req, res) => {
 });
 
 router.get("/me", async (req, res) => {
-  if (!req.session.userId)
-    return res.status(401).json({ error: "Not authorized" });
+  const userId = getUserId(req);
+  if (!userId) return res.status(401).json({ error: "Not authorized" });
 
   const [user] = await db
     .select({
@@ -89,7 +90,7 @@ router.get("/me", async (req, res) => {
       createdAt: users.createdAt
     })
     .from(users)
-    .where(eq(users.id, req.session.userId));
+    .where(eq(users.id, userId));
 
   if (!user) return res.status(401).json({ error: "Not authorized" });
   res.status(200).json({ user: toPublicUser(user) });

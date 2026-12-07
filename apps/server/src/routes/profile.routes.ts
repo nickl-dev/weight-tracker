@@ -4,6 +4,7 @@ import { Router } from "express";
 import { supabase } from "../lib/supabase";
 import { users } from "../db/schema";
 import multer from "multer";
+import { getUserId } from "../lib/session";
 
 const router = Router();
 const upload = multer({
@@ -12,7 +13,7 @@ const upload = multer({
 });
 
 router.patch("/", async (req, res) => {
-  const { userId } = req.session;
+  const userId = getUserId(req);
   if (!userId) return res.status(401).json({ error: "Not authorized" });
   const name = req.body.name.trim().toLowerCase().slice(0, 50);
   if (!name) return res.status(400).json({ error: "No name provided" });
@@ -36,7 +37,7 @@ router.post("/avatar", upload.single("avatar"), async (req, res) => {
     if (!file || !file.mimetype.startsWith("image/"))
       return res.status(400).json({ error: "Upload an image" });
 
-    const { userId } = req.session;
+    const userId = getUserId(req);
     if (!userId) return res.status(401).json({ error: "Not authorized" });
     const path = `${userId}/${Date.now()}`;
 
@@ -57,7 +58,7 @@ router.post("/avatar", upload.single("avatar"), async (req, res) => {
 
 router.delete("/", async (req, res) => {
   try {
-    const { userId } = req.session;
+    const userId = getUserId(req);
     if (!userId) return res.status(401).json({ error: "Not authorized" });
 
     const { data: files } = await supabase.storage.from("avatars").list(userId);

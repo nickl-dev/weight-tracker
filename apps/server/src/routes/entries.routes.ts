@@ -3,11 +3,12 @@ import { eq, asc } from "drizzle-orm";
 import { db } from "../db";
 import { entries } from "../db/schema";
 import { toPublicEntry } from "../utils/public";
+import { getUserId } from "../lib/session";
 
 const router = Router();
 
 router.get("/", async (req, res) => {
-  const { userId } = req.session;
+  const userId = getUserId(req);
   if (!userId) return res.status(401).json({ error: "Not authorized" });
 
   const rows = await db
@@ -20,7 +21,7 @@ router.get("/", async (req, res) => {
 });
 
 router.post("/", async (req, res) => {
-  const { userId } = req.session;
+  const userId = getUserId(req);
   if (!userId) return res.status(401).json({ error: "Not authorized" });
   const { date, weightKg } = req.body;
 
@@ -48,7 +49,7 @@ router.post("/", async (req, res) => {
 });
 
 router.delete("/", async (req, res) => {
-  const { userId } = req.session;
+  const userId = getUserId(req);
   if (!userId) return res.status(401).json({ error: "Not authorized" });
   const { id } = req.body;
 
