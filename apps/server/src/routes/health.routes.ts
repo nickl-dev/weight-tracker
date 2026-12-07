@@ -8,6 +8,7 @@ router.get("/", async (req, res) => {
     await checkDatabaseConnection();
     res.status(200).json({ status: "ok", database: "connected" });
   } catch (error) {
+    console.error("DB health check failed:", error);
     res.status(500).json({ status: "error", database: "unavailable" });
   }
 });
