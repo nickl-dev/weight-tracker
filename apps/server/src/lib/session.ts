@@ -1,4 +1,3 @@
-// src/lib/session.ts
 import type { Request } from "express";
 
 export const getUserId = (req: Request) =>

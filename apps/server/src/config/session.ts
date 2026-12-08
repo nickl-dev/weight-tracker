@@ -1,8 +1,9 @@
-import { pool } from "../db";
+import { pool } from "../db/index.js";
 import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 
 export const isProduction = process.env.NODE_ENV === "production";
+const isTest = (process.env.NODE_ENV = "test");
 const sessionSecret = process.env.SESSION_SECRET;
 const PgStore = connectPgSimple(session);
 
@@ -11,11 +12,13 @@ if (!sessionSecret || sessionSecret.length < 32) {
 }
 
 export const sessionMiddleware = session({
-  store: new PgStore({
-    pool,
-    tableName: "user_sessions",
-    createTableIfMissing: true
-  }),
+  store: isTest
+    ? undefined
+    : new PgStore({
+        pool,
+        tableName: "user_sessions",
+        createTableIfMissing: true
+      }),
   name: "auth.sid",
   secret: sessionSecret,
   resave: false,
