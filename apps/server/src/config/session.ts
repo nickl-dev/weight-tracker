@@ -3,7 +3,7 @@ import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 
 export const isProduction = process.env.NODE_ENV === "production";
-const isTest = (process.env.NODE_ENV = "test");
+const isTest = process.env.NODE_ENV === "test";
 const sessionSecret = process.env.SESSION_SECRET;
 const PgStore = connectPgSimple(session);
 
@@ -30,3 +30,9 @@ export const sessionMiddleware = session({
     maxAge: 1000 * 60 * 60 * 24 // 1 day
   }
 });
+
+console.log(
+  "session store:",
+  isTest ? "memory" : "postgres",
+  process.env.NODE_ENV
+);
