@@ -1,12 +1,8 @@
-import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { MemoryRouter } from "react-router-dom";
 import { Provider } from "react-redux";
 import { render } from "@testing-library/react";
 import { vi } from "vitest";
-import auth from "@/features/auth.slice";
-import settings from "@/features/settings.slice";
-import theme from "@/features/theme.slice";
-import weight from "@/features/weight.slice";
+import { setupStore, type RootState } from "@/store";
 
 export const testUser = {
   id: "test-id",
@@ -30,23 +26,14 @@ export const loggedOut = {
   error: ""
 };
 
-type TestState = Partial<ReturnType<typeof rootReducer>>;
-
-const rootReducer = combineReducers({
-  auth,
-  settings,
-  theme,
-  weight
-});
-
 export function renderWithProviders(
   ui: React.ReactElement,
-  { state = {}, route = "/" }: { state?: TestState; route?: string } = {}
+  {
+    state = {},
+    route = "/"
+  }: { state?: Partial<RootState>; route?: string } = {}
 ) {
-  const store = configureStore({
-    reducer: rootReducer,
-    preloadedState: state
-  });
+  const store = setupStore(state);
   return {
     store,
     ...render(

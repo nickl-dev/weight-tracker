@@ -42,7 +42,7 @@ function Background() {
 }
 
 export default function Auth() {
-  const { loading, error, user, ready } = useAppSelector((state) => state.auth);
+  const { loading, error, user } = useAppSelector((state) => state.auth);
   const dispatch = useAppDispatch();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
@@ -64,7 +64,7 @@ export default function Auth() {
     dispatch(clearError());
   }
 
-  if (ready && !user)
+  if (!user)
     return (
       <div className="isolate flex min-h-[calc(100vh-10rem)] items-center justify-center">
         <Background />
@@ -137,6 +137,5 @@ export default function Auth() {
       </div>
     );
 
-  if (!ready) return null;
   if (user) return <Navigate to="/dashboard" replace />;
 }

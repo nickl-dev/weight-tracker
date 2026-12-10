@@ -31,8 +31,7 @@ export const sessionMiddleware = session({
   }
 });
 
-console.log(
-  "session store:",
-  isTest ? "memory" : "postgres",
-  process.env.NODE_ENV
-);
+console.log({
+  session_store: isTest ? "memory" : "postgres",
+  node_env: process.env.NODE_ENV
+});
