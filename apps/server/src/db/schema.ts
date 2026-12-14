@@ -9,7 +9,7 @@ import {
   unique
 } from "drizzle-orm/pg-core";
 
-export const users = pgTable("users", {
+export const users = pgTable("users_weight_tracker", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
   name: text("name"),
@@ -21,7 +21,7 @@ export const users = pgTable("users", {
 });
 
 export const entries = pgTable(
-  "entries",
+  "entries_weight_tracker",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     userId: uuid("user_id")

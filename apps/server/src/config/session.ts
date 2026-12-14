@@ -16,7 +16,7 @@ export const sessionMiddleware = session({
     ? undefined
     : new PgStore({
         pool,
-        tableName: "user_sessions",
+        tableName: "user_sessions_weight_tracker",
         createTableIfMissing: true
       }),
   name: "auth.sid",
