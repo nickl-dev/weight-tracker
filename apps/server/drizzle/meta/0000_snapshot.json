@@ -1,71 +1,12 @@
 {
-  "id": "00000000-0000-0000-0000-000000000000",
-  "prevId": "",
+  "id": "9fb4ca62-6933-49b8-99a8-8bb05e33bb51",
+  "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.users_weight_tracker": {
-      "name": "users_weight_tracker",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "email": {
-          "name": "email",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "password_hash": {
-          "name": "password_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "avatar_url": {
-          "name": "avatar_url",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "users_email_unique": {
-          "columns": [
-            "email"
-          ],
-          "nullsNotDistinct": false,
-          "name": "users_email_unique"
-        }
-      },
-      "checkConstraints": {},
-      "policies": {},
-      "isRLSEnabled": true
-    },
-    "public.entries_weight_tracker": {
+    "weight_tracker_app.entries_weight_tracker": {
       "name": "entries_weight_tracker",
-      "schema": "",
+      "schema": "weight_tracker_app",
       "columns": {
         "id": {
           "name": "id",
@@ -106,17 +47,15 @@
           "columns": [
             {
               "expression": "user_id",
+              "isExpression": false,
               "asc": true,
-              "nulls": "last",
-              "opclass": "date_ops",
-              "isExpression": false
+              "nulls": "last"
             },
             {
               "expression": "date",
+              "isExpression": false,
               "asc": false,
-              "nulls": "last",
-              "opclass": "date_ops",
-              "isExpression": false
+              "nulls": "last"
             }
           ],
           "isUnique": false,
@@ -126,11 +65,11 @@
         }
       },
       "foreignKeys": {
-        "entries_user_id_users_id_fk": {
-          "name": "entries_user_id_users_id_fk",
+        "entries_weight_tracker_user_id_users_weight_tracker_id_fk": {
+          "name": "entries_weight_tracker_user_id_users_weight_tracker_id_fk",
           "tableFrom": "entries_weight_tracker",
           "tableTo": "users_weight_tracker",
-          "schemaTo": "public",
+          "schemaTo": "weight_tracker_app",
           "columnsFrom": [
             "user_id"
           ],
@@ -144,79 +83,89 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "entries_user_date_unique": {
+          "name": "entries_user_date_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "user_id",
             "date"
-          ],
-          "nullsNotDistinct": false,
-          "name": "entries_user_date_unique"
+          ]
         }
       },
-      "checkConstraints": {},
       "policies": {},
-      "isRLSEnabled": true
+      "checkConstraints": {},
+      "isRLSEnabled": false
     },
-    "public.user_sessions_weight_tracker": {
-      "name": "user_sessions_weight_tracker",
-      "schema": "",
+    "weight_tracker_app.users_weight_tracker": {
+      "name": "users_weight_tracker",
+      "schema": "weight_tracker_app",
       "columns": {
-        "sid": {
-          "name": "sid",
-          "type": "varchar",
+        "id": {
+          "name": "id",
+          "type": "uuid",
           "primaryKey": true,
-          "notNull": true
+          "notNull": true,
+          "default": "gen_random_uuid()"
         },
-        "sess": {
-          "name": "sess",
-          "type": "json",
+        "email": {
+          "name": "email",
+          "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "expire": {
-          "name": "expire",
-          "type": "timestamp(6)",
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "avatar_url": {
+          "name": "avatar_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "password_hash": {
+          "name": "password_hash",
+          "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
         }
       },
-      "indexes": {
-        "IDX_session_expire": {
-          "name": "IDX_session_expire",
-          "columns": [
-            {
-              "expression": "expire",
-              "asc": true,
-              "nulls": "last",
-              "opclass": "timestamp_ops",
-              "isExpression": false
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
+      "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {},
+      "uniqueConstraints": {
+        "users_weight_tracker_email_unique": {
+          "name": "users_weight_tracker_email_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
       "policies": {},
-      "isRLSEnabled": true
+      "checkConstraints": {},
+      "isRLSEnabled": false
     }
   },
   "enums": {},
-  "schemas": {},
+  "schemas": {
+    "weight_tracker_app": "weight_tracker_app"
+  },
   "sequences": {},
   "roles": {},
   "policies": {},
   "views": {},
   "_meta": {
+    "columns": {},
     "schemas": {},
-    "tables": {},
-    "columns": {}
-  },
-  "internal": {
     "tables": {}
   }
 }

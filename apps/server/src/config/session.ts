@@ -16,6 +16,7 @@ export const sessionMiddleware = session({
     ? undefined
     : new PgStore({
         pool,
+        schemaName: "weight_tracker_app",
         tableName: "user_sessions_weight_tracker",
         createTableIfMissing: true
       }),

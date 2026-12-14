@@ -1,4 +1,5 @@
 import {
+  pgSchema,
   pgTable,
   uuid,
   date,
@@ -9,7 +10,9 @@ import {
   unique
 } from "drizzle-orm/pg-core";
 
-export const users = pgTable("users_weight_tracker", {
+export const weightTrackerApp = pgSchema("weight_tracker_app");
+
+export const users = weightTrackerApp.table("users_weight_tracker", {
   id: uuid("id").primaryKey().defaultRandom(),
   email: text("email").notNull().unique(),
   name: text("name"),
@@ -20,7 +23,7 @@ export const users = pgTable("users_weight_tracker", {
     .defaultNow()
 });
 
-export const entries = pgTable(
+export const entries = weightTrackerApp.table(
   "entries_weight_tracker",
   {
     id: uuid("id").primaryKey().defaultRandom(),
